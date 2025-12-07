@@ -1,0 +1,110 @@
+.menu-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #ddd;
+}
+
+.menu-tabs button {
+  padding: 12px 24px;
+  border: none;
+  background: none;
+  font-size: 16px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s;
+  color: #666;
+}
+
+.menu-tabs button:hover {
+  color: #2c3e50;
+}
+
+.menu-tabs button.active {
+  color: #E4002B;
+  border-bottom-color: #E4002B;
+  font-weight: 700;
+}
+
+.menu-content {
+  margin-top: 20px;
+}
+
+.category-section {
+  margin-bottom: 40px;
+}
+
+.category-title {
+  font-size: 28px;
+  color: #E4002B;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #E4002B;
+  font-weight: 700;
+}
+
+.dishes-grid,
+.combos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.dish-card,
+.combo-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid #f0f0f0;
+}
+
+.dish-card:hover,
+.combo-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(228, 0, 43, 0.2);
+  border-color: #E4002B;
+}
+
+.dish-card h3,
+.combo-card h3 {
+  margin: 0 0 10px 0;
+  color: #E4002B;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.dish-code,
+.combo-code {
+  color: #999;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.dish-description,
+.combo-description {
+  color: #666;
+  font-size: 14px;
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.dish-price,
+.combo-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: #E4002B;
+  margin: 15px 0;
+}
+
+.combo-detail {
+  padding: 10px 0;
+}
+
+.combo-detail h3 {
+  margin-top: 20px;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+

@@ -1,0 +1,19 @@
+.results-section {
+  margin-top: 20px;
+}
+
+.table tr.selected {
+  background-color: #e8f4f8;
+}
+
+.selected-dish-info {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.selected-dish-info p {
+  margin: 8px 0;
+}
+

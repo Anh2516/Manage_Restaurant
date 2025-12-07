@@ -1,0 +1,9 @@
+.results-section {
+  margin-top: 20px;
+}
+
+.table tfoot {
+  background-color: #f8f9fa;
+  font-weight: bold;
+}
+
