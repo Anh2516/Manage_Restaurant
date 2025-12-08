@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { removeFromCart, updateQuantity, clearCart, selectCartItems, selectCartTotal } from '../../store/slices/cartSlice';
 import { getUserTables, createUserOrder, getMyOrders } from '../../store/slices/userSlice';
 import { formatMoney } from '../../utils/formatMoney';
+import { getImageURL } from '../../utils/apiConfig';
 import './UserPages.css';
 
 const Cart = () => {
@@ -14,6 +15,7 @@ const Cart = () => {
   const { tables, loading } = useSelector(state => state.user);
 
   const [selectedTableId, setSelectedTableId] = useState('');
+  const [hasSelectedTableFromReservation, setHasSelectedTableFromReservation] = useState(false);
 
   useEffect(() => {
     dispatch(getUserTables());
@@ -21,6 +23,7 @@ const Cart = () => {
     const savedTableId = localStorage.getItem('selectedTableId');
     if (savedTableId) {
       setSelectedTableId(savedTableId);
+      setHasSelectedTableFromReservation(true);
     }
   }, [dispatch]);
 
@@ -83,29 +86,38 @@ const Cart = () => {
           <div className="card" style={{ marginBottom: '20px' }}>
             <div className="form-group">
               <label>Bàn đã chọn *:</label>
-              {localStorage.getItem('selectedTableId') && (
+              {hasSelectedTableFromReservation ? (
                 <div style={{ 
-                  padding: '10px', 
+                  padding: '15px', 
                   backgroundColor: '#d4edda', 
-                  border: '1px solid #c3e6cb', 
+                  border: '2px solid #28a745', 
                   borderRadius: '4px',
-                  marginBottom: '10px'
+                  fontSize: '16px'
                 }}>
-                  <strong>Bàn từ đặt bàn:</strong> {localStorage.getItem('selectedTableCode')} - {localStorage.getItem('selectedTableName')}
+                  <strong>Bàn của bạn:</strong> {localStorage.getItem('selectedTableCode')} - {localStorage.getItem('selectedTableName')}
                 </div>
+              ) : (
+                <select
+                  value={selectedTableId}
+                  onChange={(e) => setSelectedTableId(e.target.value)}
+                  required
+                >
+                  <option value="">-- Chọn bàn --</option>
+                  {tables
+                    .filter(table => {
+                      // Chỉ hiển thị bàn có status = 'available' hoặc bàn của người dùng hiện tại
+                      const savedTableId = localStorage.getItem('selectedTableId');
+                      const isMyTable = savedTableId && table.id.toString() === savedTableId;
+                      return table.status === 'available' || isMyTable;
+                    })
+                    .map(table => (
+                      <option key={table.id} value={table.id}>
+                        {table.code} - {table.name}
+                        {table.status !== 'available' && table.id.toString() !== localStorage.getItem('selectedTableId') ? ' (Đang sử dụng)' : ''}
+                      </option>
+                    ))}
+                </select>
               )}
-              <select
-                value={selectedTableId}
-                onChange={(e) => setSelectedTableId(e.target.value)}
-                required
-              >
-                <option value="">-- Chọn bàn --</option>
-                {tables.map(table => (
-                  <option key={table.id} value={table.id}>
-                    {table.code} - {table.name}
-                  </option>
-                ))}
-              </select>
             </div>
           </div>
 
@@ -128,9 +140,7 @@ const Cart = () => {
                     <td>
                       {item.image_url ? (
                         <img
-                          src={item.image_url.startsWith('http://') || item.image_url.startsWith('https://') 
-                            ? item.image_url 
-                            : `http://localhost:5000${item.image_url}`}
+                          src={getImageURL(item.image_url)}
                           alt={item.item_name}
                           style={{ width: '60px', height: '60px', objectFit: 'cover', borderRadius: '4px' }}
                           onError={(e) => {

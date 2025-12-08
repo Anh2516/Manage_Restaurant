@@ -21,12 +21,23 @@ export const register = createAsyncThunk(
   'auth/register',
   async (userData, { rejectWithValue }) => {
     try {
+      console.log('📤 Sending registration request to:', api.defaults.baseURL + '/auth/register');
       const response = await api.post('/auth/register', userData);
       saveToken(response.data.token);
       api.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
+      console.log('✅ Registration successful');
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.error || 'Đăng ký thất bại');
+      console.error('❌ Registration error:', error);
+      const errorMessage = error.response?.data?.error || error.message || 'Đăng ký thất bại';
+      console.error('Error details:', {
+        message: error.message,
+        code: error.code,
+        response: error.response?.data,
+        url: error.config?.url,
+        baseURL: error.config?.baseURL
+      });
+      return rejectWithValue(errorMessage);
     }
   }
 );
@@ -36,12 +47,23 @@ export const login = createAsyncThunk(
   'auth/login',
   async ({ username, password }, { rejectWithValue }) => {
     try {
+      console.log('📤 Sending login request to:', api.defaults.baseURL + '/auth/login');
       const response = await api.post('/auth/login', { username, password });
       saveToken(response.data.token);
       api.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
+      console.log('✅ Login successful');
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.error || 'Đăng nhập thất bại');
+      console.error('❌ Login error:', error);
+      const errorMessage = error.response?.data?.error || error.message || 'Đăng nhập thất bại';
+      console.error('Error details:', {
+        message: error.message,
+        code: error.code,
+        response: error.response?.data,
+        url: error.config?.url,
+        baseURL: error.config?.baseURL
+      });
+      return rejectWithValue(errorMessage);
     }
   }
 );

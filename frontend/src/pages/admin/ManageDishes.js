@@ -11,6 +11,7 @@ import Pagination from '../../components/Pagination';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import api from '../../api/axios';
 import { formatMoney } from '../../utils/formatMoney';
+import { getImageURL } from '../../utils/apiConfig';
 import './Admin.css';
 
 const ManageDishes = () => {
@@ -75,7 +76,7 @@ const ManageDishes = () => {
       });
 
       setFormData({ ...formData, image_url: response.data.image_url });
-      setImagePreview(`http://localhost:5000${response.data.image_url}?t=${Date.now()}`);
+      setImagePreview(`${getImageURL(response.data.image_url)}?t=${Date.now()}`);
     } catch (error) {
       alert('Lỗi upload ảnh: ' + (error.response?.data?.error || error.message));
     } finally {
@@ -139,7 +140,7 @@ const ManageDishes = () => {
         setImagePreview(dish.image_url);
         setImageInputType('url');
       } else {
-        setImagePreview(`http://localhost:5000${dish.image_url}?t=${Date.now()}`);
+        setImagePreview(`${getImageURL(dish.image_url)}?t=${Date.now()}`);
         setImageInputType('file');
       }
     } else {
@@ -237,9 +238,7 @@ const ManageDishes = () => {
                     {dish.image_url ? (
                       <>
                         <img
-                          src={dish.image_url.startsWith('http://') || dish.image_url.startsWith('https://') 
-                            ? dish.image_url 
-                            : `http://localhost:5000${dish.image_url}?t=${dish.updated_at || Date.now()}`}
+                          src={`${getImageURL(dish.image_url)}?t=${dish.updated_at || Date.now()}`}
                           alt={dish.name}
                           style={{ width: '60px', height: '60px', objectFit: 'cover', borderRadius: '4px' }}
                           onError={(e) => {

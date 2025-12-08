@@ -11,7 +11,21 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ error: 'Thiếu thông tin bắt buộc' });
     }
 
-    // Kiểm tra bàn có trống không
+    // Kiểm tra bàn có trống không và có status = 'available' không
+    const [tableCheck] = await promisePool.query(
+      'SELECT id, status FROM tables WHERE id = ?',
+      [table_id]
+    );
+
+    if (tableCheck.length === 0) {
+      return res.status(404).json({ error: 'Không tìm thấy bàn' });
+    }
+
+    if (tableCheck[0].status !== 'available') {
+      return res.status(400).json({ error: 'Bàn này đã được đặt hoặc đang được sử dụng' });
+    }
+
+    // Kiểm tra bàn có được đặt vào thời gian này chưa
     const [existing] = await promisePool.query(
       `SELECT id FROM reservations 
        WHERE table_id = ? AND reservation_date = ? AND reservation_time = ? 
@@ -23,12 +37,30 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ error: 'Bàn đã được đặt vào thời gian này' });
     }
 
-    const [result] = await promisePool.query(
-      'INSERT INTO reservations (table_id, customer_id, reservation_date, reservation_time, guest_count) VALUES (?, ?, ?, ?, ?)',
-      [table_id, customer_id || null, reservation_date, reservation_time, guest_count]
-    );
+    const connection = await promisePool.getConnection();
+    await connection.beginTransaction();
 
-    res.json({ id: result.insertId, message: 'Đặt bàn thành công' });
+    try {
+      // Tạo reservation
+      const [result] = await connection.query(
+        'INSERT INTO reservations (table_id, customer_id, reservation_date, reservation_time, guest_count) VALUES (?, ?, ?, ?, ?)',
+        [table_id, customer_id || null, reservation_date, reservation_time, guest_count]
+      );
+
+      // Cập nhật status của bàn thành 'reserved'
+      await connection.query(
+        'UPDATE tables SET status = ? WHERE id = ?',
+        ['reserved', table_id]
+      );
+
+      await connection.commit();
+      res.json({ id: result.insertId, message: 'Đặt bàn thành công' });
+    } catch (error) {
+      await connection.rollback();
+      throw error;
+    } finally {
+      connection.release();
+    }
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

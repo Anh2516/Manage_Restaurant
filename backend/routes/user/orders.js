@@ -49,6 +49,12 @@ router.post('/', async (req, res) => {
         );
       }
 
+      // Cập nhật status của bàn thành 'occupied'
+      await connection.query(
+        'UPDATE tables SET status = ? WHERE id = ?',
+        ['occupied', table_id]
+      );
+
       await connection.commit();
       res.json({ id: orderId, message: 'Tạo order thành công' });
     } catch (error) {

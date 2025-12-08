@@ -6,6 +6,15 @@ const { promisePool } = require('../config/database');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 
+// Test endpoint để kiểm tra backend có accessible không
+router.get('/test', (req, res) => {
+  res.json({ 
+    message: 'Backend is accessible!',
+    timestamp: new Date().toISOString(),
+    origin: req.headers.origin || 'unknown'
+  });
+});
+
 // Đăng ký
 router.post('/register', async (req, res) => {
   try {

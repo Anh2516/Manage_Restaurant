@@ -16,7 +16,9 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "setup-env": "node setup-env.js"
+    "setup-env": "node setup-env.js",
+    "check-network": "node check-network.js",
+    "fix-env": "node fix-env.js"
   },
   "eslintConfig": {
     "extends": [

@@ -5,6 +5,7 @@ import { getMyOrders, getMyOrderDetail } from '../../store/slices/userSlice';
 import Pagination from '../../components/Pagination';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import { formatMoney } from '../../utils/formatMoney';
+import { getImageURL } from '../../utils/apiConfig';
 import './UserPages.css';
 
 const OrderHistory = () => {
@@ -191,9 +192,7 @@ const OrderHistory = () => {
                       <td>
                         {item.item_image ? (
                           <img
-                            src={item.item_image.startsWith('http://') || item.item_image.startsWith('https://') 
-                              ? item.item_image 
-                              : `http://localhost:5000${item.item_image}`}
+                            src={getImageURL(item.item_image)}
                             alt={item.item_name}
                             style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '4px' }}
                             onError={(e) => { e.target.style.display = 'none'; }}

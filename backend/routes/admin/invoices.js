@@ -164,10 +164,24 @@ router.patch('/:id', async (req, res) => {
 
     params.push(req.params.id);
 
+    // Lấy thông tin invoice trước khi cập nhật để lấy table_id
+    const [invoiceBefore] = await promisePool.query(
+      'SELECT table_id FROM invoices WHERE id = ?',
+      [req.params.id]
+    );
+
     await promisePool.query(
       `UPDATE invoices SET ${updates.join(', ')} WHERE id = ?`,
       params
     );
+
+    // Nếu cập nhật status thành 'paid', set bàn về 'available'
+    if (status === 'paid' && invoiceBefore.length > 0) {
+      await promisePool.query(
+        'UPDATE tables SET status = ? WHERE id = ?',
+        ['available', invoiceBefore[0].table_id]
+      );
+    }
 
     // Lấy lại thông tin hóa đơn đã cập nhật
     const [invoices] = await promisePool.query(

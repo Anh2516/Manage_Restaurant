@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, Link } from 'react-router-dom';
 import { login, clearError } from '../store/slices/authSlice';
+import NetworkDebug from '../components/NetworkDebug';
 import './Auth.css';
 
 const Login = () => {
@@ -32,11 +33,19 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await dispatch(login(formData));
+    console.log('🔐 Attempting login...');
+    console.log('📡 API URL:', process.env.REACT_APP_API_URL || 'http://localhost:5000/api');
+    const result = await dispatch(login(formData));
+    if (result.type === 'auth/login/rejected') {
+      console.error('❌ Login failed:', result.payload);
+    } else if (result.type === 'auth/login/fulfilled') {
+      console.log('✅ Login successful');
+    }
   };
 
   return (
     <div className="auth-container">
+      <NetworkDebug />
       <div className="auth-card">
         <h1>Đăng nhập</h1>
         <form onSubmit={handleSubmit}>

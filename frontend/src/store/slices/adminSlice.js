@@ -143,11 +143,13 @@ export const deleteCombo = createAsyncThunk(
 // Admin - Quản lý đặt bàn
 export const getAdminReservations = createAsyncThunk(
   'admin/getReservations',
-  async ({ page = 1, limit = 20, status = '', date = '' } = {}) => {
-    const params = new URLSearchParams({ page, limit });
+  async ({ search = '', status = '' } = {}) => {
+    const params = new URLSearchParams();
+    if (search) params.append('search', search);
     if (status) params.append('status', status);
-    if (date) params.append('date', date);
-    const response = await api.get(`/admin/reservations?${params.toString()}`);
+    const queryString = params.toString();
+    const url = queryString ? `/admin/reservations?${queryString}` : '/admin/reservations';
+    const response = await api.get(url);
     return response.data;
   }
 );
@@ -365,7 +367,7 @@ const adminSlice = createSlice({
       .addCase(getAdminReservations.fulfilled, (state, action) => {
         state.loading = false;
         state.reservations = action.payload.data || action.payload;
-        state.reservationsPagination = action.payload.pagination || null;
+        state.reservationsPagination = null;
       })
       .addCase(updateReservationStatus.fulfilled, (state) => {
         state.loading = false;

@@ -25,6 +25,7 @@ router.post('/search-available', async (req, res) => {
       SELECT t.* 
       FROM tables t
       WHERE t.max_capacity >= ?
+      AND t.status = 'available'
       AND t.id NOT IN (
         SELECT DISTINCT r.table_id 
         FROM reservations r

@@ -47,6 +47,12 @@ router.post('/', async (req, res) => {
         ['served', order_id]
       );
 
+      // Cập nhật status của bàn thành 'available' (đã thanh toán xong)
+      await connection.query(
+        'UPDATE tables SET status = ? WHERE id = ?',
+        ['available', order.table_id]
+      );
+
       // Trừ tồn kho
       const [orderItems] = await connection.query(
         'SELECT * FROM order_items WHERE order_id = ?',

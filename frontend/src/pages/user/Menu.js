@@ -5,6 +5,7 @@ import { getUserDishes, getUserCombos, getComboDetail } from '../../store/slices
 import { addToCart } from '../../store/slices/cartSlice';
 import { selectCartItemCount } from '../../store/slices/cartSlice';
 import { formatMoney } from '../../utils/formatMoney';
+import { getImageURL } from '../../utils/apiConfig';
 import './Menu.css';
 
 const Menu = () => {
@@ -161,9 +162,7 @@ const Menu = () => {
                       <div key={dish.id} className="dish-card">
                         {dish.image_url ? (
                           <img
-                            src={dish.image_url.startsWith('http://') || dish.image_url.startsWith('https://') 
-                              ? dish.image_url 
-                              : `http://localhost:5000${dish.image_url}`}
+                            src={getImageURL(dish.image_url)}
                             alt={dish.name}
                             style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: '8px 8px 0 0' }}
                             onError={(e) => {

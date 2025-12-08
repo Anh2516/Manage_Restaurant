@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, Link } from 'react-router-dom';
 import { register, clearError } from '../store/slices/authSlice';
+import NetworkDebug from '../components/NetworkDebug';
 import './Auth.css';
 
 const Register = () => {
@@ -47,13 +48,23 @@ const Register = () => {
       return;
     }
 
+    console.log('🔐 Attempting registration...');
+    console.log('📡 API URL:', process.env.REACT_APP_API_URL || 'auto-detected');
+    
     const { confirmPassword, ...registerData } = formData;
     // Luôn set role là 'user' khi đăng ký
-    await dispatch(register({ ...registerData, role: 'user' }));
+    const result = await dispatch(register({ ...registerData, role: 'user' }));
+    
+    if (result.type === 'auth/register/rejected') {
+      console.error('❌ Registration failed:', result.payload);
+    } else if (result.type === 'auth/register/fulfilled') {
+      console.log('✅ Registration successful');
+    }
   };
 
   return (
     <div className="auth-container">
+      <NetworkDebug />
       <div className="auth-card">
         <h1>Đăng ký</h1>
         <form onSubmit={handleSubmit}>
