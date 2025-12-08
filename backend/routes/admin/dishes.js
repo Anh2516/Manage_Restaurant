@@ -9,7 +9,7 @@ const fs = require('fs');
 
 // Tất cả routes đều yêu cầu admin
 router.use(authMiddleware);
-router.use(checkRole('admin', 'manager'));
+router.use(checkRole('admin'));
 
 // Lấy danh sách tất cả món ăn với pagination
 router.get('/', async (req, res) => {

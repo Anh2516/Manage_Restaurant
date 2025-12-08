@@ -14,7 +14,7 @@ const Layout = ({ children }) => {
 
   // Menu dựa trên role
   const getMenuItems = () => {
-    const isAdmin = user && (user.role === 'admin' || user.role === 'manager');
+    const isAdmin = user && user.role === 'admin';
     
     if (isAdmin) {
       return [
@@ -48,10 +48,8 @@ const Layout = ({ children }) => {
   const getRoleLabel = (role) => {
     const roles = {
       admin: 'Quản trị viên',
-      manager: 'Quản lý',
-      staff: 'Nhân viên',
     };
-    return roles[role] || role;
+    return roles[role] || 'Khách hàng';
   };
 
   return (

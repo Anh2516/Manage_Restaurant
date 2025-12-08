@@ -71,8 +71,6 @@ const ManageUsers = () => {
   const getRoleLabel = (role) => {
     const labels = {
       admin: 'Quản trị viên',
-      manager: 'Quản lý',
-      staff: 'Nhân viên',
       user: 'Khách hàng',
     };
     return labels[role] || role;
@@ -102,8 +100,6 @@ const ManageUsers = () => {
             >
               <option value="">Tất cả</option>
               <option value="admin">Quản trị viên</option>
-              <option value="manager">Quản lý</option>
-              <option value="staff">Nhân viên</option>
               <option value="user">Khách hàng</option>
             </select>
           </div>
@@ -228,8 +224,6 @@ const ManageUsers = () => {
                   required
                 >
                   <option value="user">Khách hàng</option>
-                  <option value="staff">Nhân viên</option>
-                  <option value="manager">Quản lý</option>
                   <option value="admin">Quản trị viên</option>
                 </select>
               </div>

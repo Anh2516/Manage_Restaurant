@@ -5,7 +5,7 @@ import ProtectedRoute from './ProtectedRoute';
 
 const AdminRoute = ({ children }) => {
   const { user } = useSelector(state => state.auth);
-  const isAdmin = user && (user.role === 'admin' || user.role === 'manager');
+  const isAdmin = user && user.role === 'admin';
 
   if (!isAdmin) {
     return <Navigate to="/" replace />;

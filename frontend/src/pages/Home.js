@@ -5,7 +5,7 @@ import './Home.css';
 
 const Home = () => {
   const { user } = useSelector(state => state.auth);
-  const isAdmin = user && (user.role === 'admin' || user.role === 'manager');
+  const isAdmin = user && user.role === 'admin';
 
   return (
     <div className="home-container">

@@ -27,7 +27,7 @@ app.use('/api/payments', require('./routes/payments'));
 app.use('/api/statistics', require('./routes/statistics'));
 app.use('/api/inventory', require('./routes/inventory'));
 
-// Admin routes (yêu cầu admin/manager role)
+// Admin routes (yêu cầu admin role)
 app.use('/api/admin/dishes', require('./routes/admin/dishes'));
 app.use('/api/admin/tables', require('./routes/admin/tables'));
 app.use('/api/admin/customers', require('./routes/admin/customers'));

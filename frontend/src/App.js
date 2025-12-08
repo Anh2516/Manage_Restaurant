@@ -49,7 +49,7 @@ function App() {
               <Routes>
                 <Route path="/" element={<HomeRedirect />} />
                 <Route path="/home" element={<Home />} />
-                {/* Admin routes - chỉ admin/manager mới truy cập được */}
+                {/* Admin routes - chỉ admin mới truy cập được */}
                 <Route
                   path="/admin/restaurant-status"
                   element={
@@ -90,7 +90,7 @@ function App() {
                     </AdminProtectedRoute>
                   }
                 />
-                {/* Staff/Admin routes - chỉ admin/manager/staff mới truy cập được */}
+                {/* Admin routes - chỉ admin mới truy cập được */}
                 <Route path="/reservation" element={<Reservation />} />
                 <Route path="/order" element={<Order />} />
                 <Route path="/payment" element={<Payment />} />

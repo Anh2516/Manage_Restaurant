@@ -5,7 +5,7 @@ const checkRole = require('../../middleware/role');
 const { promisePool } = require('../../config/database');
 
 router.use(authMiddleware);
-router.use(checkRole('admin', 'manager'));
+router.use(checkRole('admin'));
 
 // Lấy danh sách tất cả đặt bàn với pagination
 router.get('/', async (req, res) => {

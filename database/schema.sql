@@ -154,7 +154,7 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(100) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
     full_name VARCHAR(100),
-    role ENUM('admin', 'staff', 'manager', 'user') DEFAULT 'user',
+    role ENUM('admin', 'user') DEFAULT 'user',
     is_active BOOLEAN DEFAULT TRUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -307,9 +307,7 @@ INSERT INTO customers (code, name, phone, email, address) VALUES
 -- Lưu ý: Password hash cho 'admin123' - Nên thay đổi password sau khi cài đặt!
 -- Để tạo password hash mới, chạy: node database/create_admin_user.js
 INSERT INTO users (username, email, password, full_name, role, is_active) VALUES
-('admin', 'admin@restaurant.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Quản trị viên', 'admin', TRUE),
-('manager', 'manager@restaurant.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Quản lý nhà hàng', 'manager', TRUE),
-('staff', 'staff@restaurant.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Nhân viên phục vụ', 'staff', TRUE);
+('admin', 'admin@restaurant.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Quản trị viên', 'admin', TRUE);
 
 -- ============================================
 -- HƯỚNG DẪN TẠO USER ADMIN
@@ -325,8 +323,6 @@ INSERT INTO users (username, email, password, full_name, role, is_active) VALUES
 --
 -- Tài khoản mẫu (password: admin123):
 -- - admin@restaurant.com / admin123 (role: admin)
--- - manager@restaurant.com / admin123 (role: manager)
--- - staff@restaurant.com / admin123 (role: staff)
 -- 
 -- LƯU Ý: Nên đổi password ngay sau khi cài đặt!
 

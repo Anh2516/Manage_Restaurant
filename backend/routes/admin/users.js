@@ -6,7 +6,7 @@ const checkRole = require('../../middleware/role');
 const { promisePool } = require('../../config/database');
 
 router.use(authMiddleware);
-router.use(checkRole('admin', 'manager'));
+router.use(checkRole('admin'));
 
 // Lấy danh sách users với pagination
 router.get('/', async (req, res) => {
@@ -96,7 +96,7 @@ router.put('/:id', async (req, res) => {
     }
 
     if (role !== undefined) {
-      const validRoles = ['admin', 'manager', 'staff', 'user'];
+      const validRoles = ['admin', 'user'];
       if (!validRoles.includes(role)) {
         return res.status(400).json({ error: 'Role không hợp lệ' });
       }

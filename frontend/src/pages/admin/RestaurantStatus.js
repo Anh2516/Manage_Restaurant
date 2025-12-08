@@ -38,52 +38,27 @@ const RestaurantStatus = () => {
     <div className="container">
       <h1>Trạng thái nhà hàng</h1>
       
-      <div style={{ 
-        display: 'grid', 
-        gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', 
-        gap: '20px',
-        marginTop: '30px'
-      }}>
+      <div className="restaurant-status-grid">
         {sections.map((section) => (
           <div
             key={section.id}
-            className="card"
-            style={{
-              cursor: 'pointer',
-              transition: 'transform 0.3s, box-shadow 0.3s, border-color 0.3s',
-              textAlign: 'center',
-              padding: '30px',
-              border: '2px solid #f0f0f0',
-            }}
+            className="restaurant-status-card"
             onClick={() => setActiveSection(section.id)}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = 'translateY(-8px)';
-              e.currentTarget.style.boxShadow = '0 8px 20px rgba(228, 0, 43, 0.2)';
-              e.currentTarget.style.borderColor = '#E4002B';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.08)';
-              e.currentTarget.style.borderColor = '#f0f0f0';
-            }}
           >
-            <div style={{ fontSize: '48px', marginBottom: '15px' }}>
+            <div className="restaurant-status-icon">
               {section.id === 'dishes' && '🍽️'}
               {section.id === 'tables' && '🪑'}
               {section.id === 'customers' && '👥'}
               {section.id === 'combos' && '📦'}
             </div>
-            <h2 style={{ margin: '10px 0', color: '#E4002B', fontWeight: '700' }}>{section.label}</h2>
-            <p style={{ color: '#666', fontSize: '14px' }}>
+            <h2 className="restaurant-status-title">{section.label}</h2>
+            <p className="restaurant-status-description">
               {section.id === 'dishes' && 'Quản lý thông tin món ăn, giá cả, hình ảnh'}
               {section.id === 'tables' && 'Quản lý thông tin bàn ăn, sức chứa'}
               {section.id === 'customers' && 'Quản lý thông tin khách hàng'}
               {section.id === 'combos' && 'Quản lý các combo món ăn'}
             </p>
-            <button
-              className="btn btn-primary"
-              style={{ marginTop: '15px', width: '100%' }}
-            >
+            <button className="btn btn-primary restaurant-status-button">
               Xem chi tiết
             </button>
           </div>
