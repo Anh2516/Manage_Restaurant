@@ -36,6 +36,27 @@ Từ thư mục gốc:
 npm run install-all
 ```
 
+Hoặc sử dụng script setup tự động (bao gồm cả tạo file .env cho frontend):
+
+```bash
+npm run setup
+```
+
+## Bước 4.5: Cấu hình Frontend (Nếu gặp lỗi allowedHosts)
+
+Nếu gặp lỗi `allowedHosts` khi chạy frontend, chạy lệnh sau:
+
+```bash
+cd frontend
+npm run setup-env
+```
+
+Hoặc tạo thủ công file `.env` trong thư mục `frontend` với nội dung:
+```
+DANGEROUSLY_DISABLE_HOST_CHECK=true
+PORT=3000
+```
+
 ## Bước 5: Chạy ứng dụng
 
 ```bash

@@ -81,6 +81,25 @@ mysql -u root -p < database/schema.sql
 
 Hoặc mở MySQL và chạy file `database/schema.sql`
 
+### Bước 2.5: Cấu hình Frontend (Quan trọng!)
+
+**Lưu ý:** Nếu gặp lỗi `allowedHosts` khi chạy `npm start`, bạn cần tạo file `.env` trong thư mục `frontend`:
+
+**Cách 1: Sử dụng script tự động (Khuyến nghị)**
+```bash
+cd frontend
+npm run setup-env
+```
+
+**Cách 2: Tạo thủ công**
+Tạo file `.env` trong thư mục `frontend` với nội dung:
+```
+DANGEROUSLY_DISABLE_HOST_CHECK=true
+PORT=3000
+```
+
+File `.env` này sẽ khắc phục lỗi webpack-dev-server khi clone project về máy khác.
+
 ### Bước 3: Chạy ứng dụng
 
 #### Chạy cả backend và frontend cùng lúc:

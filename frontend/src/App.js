@@ -6,6 +6,7 @@ import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminProtectedRoute from './components/AdminRoute';
 import Home from './pages/Home';
+import HomeRedirect from './components/HomeRedirect';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Reservation from './pages/Reservation';
@@ -46,7 +47,8 @@ function App() {
           <ProtectedRoute>
             <Layout>
               <Routes>
-                <Route path="/" element={<Home />} />
+                <Route path="/" element={<HomeRedirect />} />
+                <Route path="/home" element={<Home />} />
                 {/* Admin routes - chỉ admin/manager mới truy cập được */}
                 <Route
                   path="/admin/restaurant-status"

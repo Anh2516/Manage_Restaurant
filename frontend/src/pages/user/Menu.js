@@ -14,6 +14,8 @@ const Menu = () => {
   const cartItemCount = useSelector(selectCartItemCount);
   const [activeTab, setActiveTab] = useState('dishes');
   const [showComboModal, setShowComboModal] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
 
   useEffect(() => {
     dispatch(getUserDishes());
@@ -44,8 +46,21 @@ const Menu = () => {
     alert(`Đã thêm "${item.name}" vào giỏ hàng!`);
   };
 
-  // Nhóm món ăn theo loại
-  const dishesByCategory = dishes.reduce((acc, dish) => {
+  // Lấy danh sách các danh mục duy nhất
+  const categories = [...new Set(dishes.map(dish => dish.category))].sort();
+
+  // Lọc món ăn theo tìm kiếm và danh mục
+  const filteredDishes = dishes.filter(dish => {
+    const matchesSearch = searchTerm === '' || 
+      dish.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      dish.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (dish.description && dish.description.toLowerCase().includes(searchTerm.toLowerCase()));
+    const matchesCategory = selectedCategory === '' || dish.category === selectedCategory;
+    return matchesSearch && matchesCategory;
+  });
+
+  // Nhóm món ăn đã lọc theo loại
+  const dishesByCategory = filteredDishes.reduce((acc, dish) => {
     if (!acc[dish.category]) {
       acc[dish.category] = [];
     }
@@ -100,13 +115,45 @@ const Menu = () => {
         </button>
       </div>
 
+      {activeTab === 'dishes' && (
+        <div className="menu-filters">
+          <div className="search-box">
+            <input
+              type="text"
+              placeholder="Tìm kiếm món ăn..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="search-input"
+            />
+            <span className="search-icon">🔍</span>
+          </div>
+          <div className="category-filter">
+            <select
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              className="category-select"
+            >
+              <option value="">Tất cả danh mục</option>
+              {categories.map(category => (
+                <option key={category} value={category}>{category}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+      )}
+
       {loading ? (
         <div>Đang tải...</div>
       ) : (
         <>
           {activeTab === 'dishes' && (
             <div className="menu-content">
-              {Object.keys(dishesByCategory).map((category) => (
+              {Object.keys(dishesByCategory).length === 0 ? (
+                <div className="no-results">
+                  <p>Không tìm thấy món ăn nào phù hợp với tiêu chí tìm kiếm.</p>
+                </div>
+              ) : (
+                Object.keys(dishesByCategory).map((category) => (
                 <div key={category} className="category-section">
                   <h2 className="category-title">{category}</h2>
                   <div className="dishes-grid">
@@ -161,7 +208,8 @@ const Menu = () => {
                     ))}
                   </div>
                 </div>
-              ))}
+                ))
+              )}
             </div>
           )}
 
